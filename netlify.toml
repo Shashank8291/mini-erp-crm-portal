@@ -1,19 +1,7 @@
-# Mini ERP + CRM Portal - Netlify Deployment Configuration
+# Mini ERP + CRM Portal - Unified Next.js App Router Netlify Configuration
 [build]
-  command = "npm install && cd frontend && npm install && npm run build"
-  publish = "frontend/dist"
-  functions = "netlify/functions"
+  command = "npm run build"
+  publish = ".next"
 
-[functions]
-  node_bundler = "esbuild"
-
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/api"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
